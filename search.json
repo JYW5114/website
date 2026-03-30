@@ -1,0 +1,37 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "JSC370 Final Project",
+    "section": "",
+    "text": "This is my JSC370 Final Project website. I will showcase a few interactive visuals here."
+  },
+  {
+    "objectID": "index.html#first-step",
+    "href": "index.html#first-step",
+    "title": "JSC370 Final Project",
+    "section": "First step",
+    "text": "First step\nFirst I will load and process the Starbucks data:\n\nimport pandas as pd\nimport plotly.express as px\nimport plotly.graph_objects as go\nfrom collections import Counter\nimport re\n\n# Load data\nsb_locs  = pd.read_csv(\"starbucks-locations.csv\")\nsb_nutr  = pd.read_csv(\"starbucks-menu-nutrition.csv\", skipinitialspace=True)\nusa_pop  = pd.read_csv(\"us_state_pop.csv\")\nusa_states = pd.read_csv(\"states.csv\")\n\n# Filter US locations and count stores per state\nsb_usa = sb_locs[sb_locs[\"Country\"] == \"US\"]\nsb_locs_state = (\n    sb_usa\n    .groupby(\"State/Province\")\n    .size()\n    .reset_index(name=\"n_stores\")\n    .rename(columns={\"State/Province\": \"state\"})\n)\n\n# Merge with population (via state abbreviation)\nusa_pop_abbr = usa_pop.merge(usa_states, left_on=\"state\", right_on=\"State\")\nsb_locs_state = sb_locs_state.merge(\n    usa_pop_abbr, left_on=\"state\", right_on=\"Abbreviation\"\n)\n\n# Top 10 words in menu item names\nstop_words = {\"the\", \"and\", \"with\", \"a\", \"an\", \"of\", \"in\", \"or\", \"no\", \"on\"}\nword_counts = Counter(\n    w for name in sb_nutr[\"Item\"].dropna()\n    for w in re.findall(r\"[a-zA-Z]+\", name.lower())\n    if len(w) &gt; 2 and w not in stop_words\n)\ntop10_words = [w for w, _ in word_counts.most_common(10)]\n\ndef find_top_word(item_name):\n    for w in top10_words:\n        if w in str(item_name).lower():\n            return w\n    return None\n\nsb_nutr[\"top_word\"] = sb_nutr[\"Item\"].apply(find_top_word)\nsb_top = sb_nutr.dropna(subset=[\"top_word\"]).copy()"
+  },
+  {
+    "objectID": "index.html#second-step",
+    "href": "index.html#second-step",
+    "title": "JSC370 Final Project",
+    "section": "Second step",
+    "text": "Second step\nThen I will add some code to create the plotly figures.\nNote: Name each code chunk, like this one: plot1"
+  },
+  {
+    "objectID": "index.html#third-step",
+    "href": "index.html#third-step",
+    "title": "JSC370 Final Project",
+    "section": "Third step",
+    "text": "Third step\nCreate tabs to display each figure.\n\nHistogram of CaloriesBoxplot of Nutrition\n\n\n\n\n                                                \n\n\n\n\n\n\n                                                \n\n\n\n\n\nDone!"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About This Website",
+    "section": "",
+    "text": "Hello! I’m [Your Name], a [Your Role, e.g., Data Scientist, Student, Developer] with a passion for [your interests, e.g., data visualization, open-source, teaching]."
+  }
+]
